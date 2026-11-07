@@ -1,0 +1,88 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+import { education, person, site } from '../content/resume';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+  /** Force a theme (used by the printable resume and render pages). */
+  theme?: 'light' | 'dark';
+  /** Add the JSON-LD Person schema (home page only). */
+  personSchema?: boolean;
+  /** Skip the site scripts (render pages). */
+  bare?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noindex = false,
+  theme,
+  personSchema = false,
+  bare = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url: person.url,
+  jobTitle: 'Senior Software Engineer, Technical Lead',
+  email: `mailto:${person.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Chicago', addressRegion: 'IL', addressCountry: 'US' },
+  sameAs: [person.linkedin, person.github],
+  alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
+  knowsAbout: ['Product-led growth', 'System design', 'TypeScript', 'React', 'A/B testing', 'Web performance'],
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={person.name} />
+    <meta name="color-scheme" content={theme ?? 'light dark'} />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11120f" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Daren Larson — Senior Software Engineer · Technical Lead" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {!theme && !bare && <script is:inline src="/theme.js"></script>}
+    {!bare && <script is:inline src="/site.js" defer></script>}
+    {personSchema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

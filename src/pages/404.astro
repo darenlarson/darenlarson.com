@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found · Daren Larson" description="This page doesn't exist." noindex>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Header />
+  <main id="main" class="container nf">
+    <p class="mono code">404</p>
+    <h1>This page doesn't exist.</h1>
+    <p class="text">The link may be old, or the address may have a typo.</p>
+    <a class="btn btn--primary" href="/">Go to the home page <Icon name="arrow" /></a>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .nf {
+    min-height: calc(100vh - var(--header-h) - 6rem);
+    padding-block: clamp(5rem, 14vw, 10rem);
+  }
+
+  .code {
+    color: var(--accent);
+  }
+
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 450;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .text {
+    margin-top: 1.25rem;
+    margin-bottom: 2rem;
+    color: var(--muted);
+    font-size: 1.15rem;
+  }
+</style>

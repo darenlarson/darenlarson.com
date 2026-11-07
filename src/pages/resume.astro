@@ -1,0 +1,301 @@
+---
+/**
+ * Printable resume. scripts/render-assets.mjs prints this page to
+ * public/daren-larson-resume.pdf. No phone number, by design.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { education, experience, person, resumeSkills, resumeSummary } from '../content/resume';
+
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
+---
+
+<Base
+  title="Resume · Daren Larson"
+  description="Resume of Daren Larson, Senior Software Engineer and Technical Lead."
+  theme="light"
+>
+  <div class="toolbar container">
+    <a href="/" class="back">← darenlarson.com</a>
+    <a class="btn btn--primary" href={person.resumePdf} download><Icon name="download" /> Download PDF</a>
+  </div>
+
+  <main class="sheet">
+    <header class="head">
+      <h1>{person.name}</h1>
+      <p class="title">{person.title}</p>
+      <p class="contact">
+        <span>{person.location}</span>
+        <span>{person.relocation}</span>
+        <a href={`mailto:${person.email}`}>{person.email}</a>
+        <a href={person.url}>{host(person.url)}</a>
+        <a href={person.linkedin}>{host(person.linkedin)}</a>
+        <a href={person.github}>{host(person.github)}</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>{resumeSummary}</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      {
+        experience.map((job) => (
+          <article class="job">
+            <div class="row">
+              <h3>{job.company}</h3>
+              <span class="dates">
+                {job.start} – {job.end}
+              </span>
+            </div>
+            {job.groups.map((g) => (
+              <div class="group">
+                {g.roles.map((r) => (
+                  <div class="row role">
+                    <span>{r.title}</span>
+                    <span class="dates">
+                      {r.start} – {r.end}
+                    </span>
+                  </div>
+                ))}
+                {g.scope && <p class="scope">{g.scope}</p>}
+                <ul>
+                  {g.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </article>
+        ))
+      }
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      {
+        resumeSkills.map((g) => (
+          <p>
+            <strong>{g.label}:</strong> {g.items.join(', ')}
+          </p>
+        ))
+      }
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      {
+        education.map((e) => (
+          <div class="row edu">
+            <span>
+              <strong>{e.school}</strong> — {e.detail}
+            </span>
+            <span class="dates">{e.year}</span>
+          </div>
+        ))
+      }
+    </section>
+  </main>
+</Base>
+
+<style>
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+
+  .back {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  .sheet {
+    width: min(100% - 2 * var(--gutter), 8.5in);
+    margin: 0 auto 3rem;
+    padding: clamp(1.25rem, 5vw, 0.55in) clamp(1.25rem, 5vw, 0.65in);
+    background: #fff;
+    color: #1b1a17;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    font-size: 9.1pt;
+    line-height: 1.36;
+  }
+
+  .head h1 {
+    font-size: 24pt;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .title {
+    margin-top: 3pt;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.55em;
+    margin-top: 6pt;
+    color: #4b4840;
+    font-size: 8.1pt;
+  }
+
+  .contact > * + *::before {
+    content: '·';
+    margin-right: 0.55em;
+    color: #9a958a;
+  }
+
+  .contact a {
+    text-decoration: none;
+  }
+
+  @media screen {
+    .contact {
+      font-size: 9pt;
+      row-gap: 0.25rem;
+    }
+
+    .contact > * {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+    }
+  }
+
+  section {
+    margin-top: 9pt;
+  }
+
+  h2 {
+    break-after: avoid-page;
+    margin-bottom: 4pt;
+    padding-bottom: 2pt;
+    border-bottom: 0.75pt solid #d9d4c8;
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .job + .job {
+    margin-top: 8pt;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .dates {
+    flex: none;
+    color: #5d5950;
+    font-size: 8.6pt;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .group {
+    margin-top: 4pt;
+  }
+
+  .group + .group {
+    margin-top: 7pt;
+  }
+
+  .role {
+    font-weight: 600;
+  }
+
+  .scope {
+    margin-top: 2pt;
+    font-style: italic;
+    color: #3d3a34;
+  }
+
+  ul {
+    display: grid;
+    gap: 2pt;
+    margin-top: 2.5pt;
+  }
+
+  li {
+    position: relative;
+    padding-left: 10pt;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    left: 1pt;
+    top: 0.62em;
+    width: 3pt;
+    height: 3pt;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  section > p + p {
+    margin-top: 2pt;
+  }
+
+  .edu + .edu {
+    margin-top: 2pt;
+  }
+
+  @page {
+    size: letter;
+    margin: 0.42in 0.55in;
+  }
+
+  @media print {
+    :global(html),
+    :global(body) {
+      background: #fff;
+    }
+
+    .toolbar {
+      display: none;
+    }
+
+    .sheet {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    li,
+    .row {
+      break-inside: avoid-page;
+    }
+  }
+</style>

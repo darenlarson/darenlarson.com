@@ -1,0 +1,34 @@
+---
+import { person, site } from '../content/resume';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container row">
+    <p>© {year} {person.name}</p>
+    <p>
+      Built with Astro, hosted on Cloudflare ·{' '}
+      <a href={site.repo} rel="noopener" target="_blank">Source<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+  }
+
+  a:hover {
+    color: var(--text);
+  }
+</style>

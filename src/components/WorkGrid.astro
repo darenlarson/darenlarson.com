@@ -1,0 +1,123 @@
+---
+import { highlights } from '../content/resume';
+---
+
+<ol class="work" role="list">
+  {
+    highlights.map((h, i) => (
+      <li class:list={['card', { featured: i === 0 }]} data-reveal>
+        <div class="top">
+          <span class="num mono" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <ul class="tags" aria-label="Tags">
+            {h.tags.map((t) => (
+              <li class="mono">{t}</li>
+            ))}
+          </ul>
+        </div>
+        <h3>{h.title}</h3>
+        <p class="body">{h.body}</p>
+        <p class="result">
+          <span class="result-label mono">Result</span>
+          <span>{h.result}</span>
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .work {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .num {
+    color: var(--faint);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .tags li {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  h3 {
+    font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+    line-height: 1.2;
+  }
+
+  .featured h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    max-width: 24ch;
+  }
+
+  .body {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .featured .body {
+    max-width: 62ch;
+  }
+
+  .result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.975rem;
+    font-weight: 500;
+  }
+
+  .result-label {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 44rem) {
+    .work {
+      grid-template-columns: 1fr 1fr;
+    }
+    .featured {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

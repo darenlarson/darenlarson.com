@@ -1,0 +1,30 @@
+---
+// Square app icon. Rendered at 512×512 by scripts/render-assets.mjs, then resized.
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="icon" noindex theme="light" bare>
+  <div class="icon">DL</div>
+</Base>
+
+<style>
+  :global(body) {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 100vw;
+    height: 100vh;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-serif);
+    font-size: 46vw;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    padding-bottom: 3vw;
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import { about, principles } from '../content/resume';
+---
+
+<div class="prose" data-reveal>
+  {about.map((p) => <p>{p}</p>)}
+</div>
+
+<h3 class="sub mono">How I work</h3>
+<ul class="principles" role="list">
+  {
+    principles.map((p) => (
+      <li data-reveal>
+        <h4>{p.title}</h4>
+        <p>{p.body}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 64ch;
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  }
+
+  .prose p:first-child {
+    font-size: 1.08em;
+  }
+
+  .sub {
+    margin-top: 3.5rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .principles {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .principles li {
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  h4 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .principles p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.975rem;
+  }
+
+  @media (min-width: 56rem) {
+    .principles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

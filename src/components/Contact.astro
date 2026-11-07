@@ -1,0 +1,114 @@
+---
+import { person } from '../content/resume';
+import Icon from './Icon.astro';
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="container inner" data-reveal>
+    <p class="mono kicker"><span aria-hidden="true">05</span> Contact</p>
+    <h2 id="contact-title">Let's talk.</h2>
+    <p class="text">
+      I'm looking for my next Senior, Staff or Tech Lead role, in Chicago or somewhere new. The fastest way to reach me
+      is email.
+    </p>
+    <a class="email" href={`mailto:${person.email}`}>
+      {person.email}
+      <Icon name="arrow" />
+    </a>
+    <ul class="links" role="list">
+      <li>
+        <a href={person.linkedin} rel="me noopener" target="_blank">
+          <Icon name="linkedin" /> LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li>
+        <a href={person.github} rel="me noopener" target="_blank">
+          <Icon name="github" /> GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </li>
+      <li>
+        <a href={person.resumePdf} download><Icon name="download" /> Resume (PDF)</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: clamp(5rem, 11vw, 8.5rem);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .kicker {
+    display: flex;
+    gap: 0.85rem;
+    color: var(--muted);
+  }
+
+  .kicker span {
+    color: var(--accent);
+  }
+
+  h2 {
+    margin-top: 1rem;
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 450;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .text {
+    max-width: 46ch;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: clamp(1.0625rem, 1.6vw, 1.2rem);
+  }
+
+  .email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 4.4vw, 2.5rem);
+    font-weight: 450;
+    letter-spacing: -0.02em;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+  }
+
+  .email :global(svg) {
+    width: 0.75em;
+    height: 0.75em;
+    color: var(--accent);
+    transition: transform 0.25s ease;
+  }
+
+  .email:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--text);
+  }
+</style>
