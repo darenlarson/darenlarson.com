@@ -1,4 +1,6 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/fraunces';
 import '../styles/global.css';
@@ -27,7 +29,13 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+// Version the share image by its content, so LinkedIn, Slack and others fetch
+// a new image when it changes instead of showing their cached copy.
+const ogVersion = createHash('sha256')
+  .update(readFileSync(`${process.cwd()}/public/og.png`))
+  .digest('hex')
+  .slice(0, 8);
+const ogImage = new URL(`/og.png?v=${ogVersion}`, Astro.site).href;
 
 const schema = {
   '@context': 'https://schema.org',
