@@ -7,9 +7,6 @@ import Icon from './Icon.astro';
   <div class="container inner" data-reveal>
     <p class="mono kicker"><span aria-hidden="true">03</span> Contact</p>
     <h2 id="contact-title">Let's talk.</h2>
-    <p class="text">
-      Based in Chicago and open to relocation. The best way to reach me is a message on LinkedIn.
-    </p>
     <a class="primary" href={person.linkedin} rel="me noopener" target="_blank">
       Message me on LinkedIn
       <Icon name="arrow" />
@@ -51,13 +48,6 @@ import Icon from './Icon.astro';
     font-weight: 450;
     line-height: 1;
     letter-spacing: -0.035em;
-  }
-
-  .text {
-    max-width: 46ch;
-    margin-top: 1.5rem;
-    color: var(--muted);
-    font-size: clamp(1.0625rem, 1.6vw, 1.2rem);
   }
 
   .primary {
