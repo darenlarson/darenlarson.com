@@ -10,5 +10,5 @@
 - CSP forbids inline scripts/styles: no `<script>` blocks in .astro files (use `public/*.js` with
   `is:inline src=`), no `style=""` attributes. JSON-LD is fine.
 - Dev server: `npm run dev` (port 4321). Astro allows only one dev server per project.
-- Deploy: `npm run deploy` (wrangler). Worker in `worker/index.ts` handles www → apex and headers.
+- Deploy: pushing to `main` deploys automatically (Cloudflare Workers Builds); `npm run deploy` (wrangler) for a manual deploy. Worker in `worker/index.ts` handles www → apex and headers.
 - Quality bar: Lighthouse 95+ in all categories on mobile; check light + dark and 375px width.
