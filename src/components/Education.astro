@@ -1,0 +1,48 @@
+---
+import { education } from '../content/resume';
+---
+
+<ul class="edu" role="list">
+  {
+    education.map((e) => (
+      <li data-reveal>
+        <div>
+          <p class="school">{e.school}</p>
+          <p class="detail">{e.detail}</p>
+        </div>
+        <span class="year mono">{e.year}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .edu li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    max-width: 48rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu li:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .school {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .detail {
+    color: var(--muted);
+    font-size: 0.975rem;
+  }
+
+  .year {
+    color: var(--muted);
+  }
+</style>

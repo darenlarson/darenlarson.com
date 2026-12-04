@@ -3,10 +3,9 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
-import WorkGrid from '../components/WorkGrid.astro';
 import Experience from '../components/Experience.astro';
-import About from '../components/About.astro';
 import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -16,17 +15,14 @@ import Footer from '../components/Footer.astro';
   <Header />
   <main id="main">
     <Hero />
-    <Section id="work" number="01" title="Selected work">
-      <WorkGrid />
-    </Section>
-    <Section id="experience" number="02" title="Experience">
+    <Section id="experience" number="01" title="Experience">
       <Experience />
     </Section>
-    <Section id="about" number="03" title="About">
-      <About />
-    </Section>
-    <Section id="skills" number="04" title="Skills & education">
+    <Section id="skills" number="02" title="Skills">
       <Skills />
+    </Section>
+    <Section id="education" number="03" title="Education">
+      <Education />
     </Section>
     <Contact />
   </main>

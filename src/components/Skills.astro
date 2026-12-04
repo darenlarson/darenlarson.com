@@ -1,45 +1,26 @@
 ---
-import { education, skills } from '../content/resume';
+import { resumeSkills } from '../content/resume';
 ---
 
-<div class="wrap">
-  <div class="groups" data-reveal>
-    {
-      skills.map((g) => (
-        <div class="group">
-          <h3 class="mono">{g.label}</h3>
-          <ul class="chips" role="list">
-            {g.items.map((s) => (
-              <li>{s}</li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
-  </div>
-
-  <div class="edu" data-reveal>
-    <h3 class="mono">Education</h3>
-    <ul role="list">
-      {
-        education.map((e) => (
-          <li>
-            <div>
-              <p class="school">{e.school}</p>
-              <p class="detail">{e.detail}</p>
-            </div>
-            <span class="year mono">{e.year}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+<div class="groups">
+  {
+    resumeSkills.map((g) => (
+      <div class="group" data-reveal>
+        <h3 class="mono">{g.label}</h3>
+        <ul class="chips" role="list">
+          {g.items.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
 </div>
 
 <style>
-  .wrap {
+  .groups {
     display: grid;
-    gap: 3rem;
+    gap: 1.75rem;
   }
 
   h3 {
@@ -49,11 +30,6 @@ import { education, skills } from '../content/resume';
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
-  }
-
-  .groups {
-    display: grid;
-    gap: 1.75rem;
   }
 
   .chips {
@@ -70,43 +46,5 @@ import { education, skills } from '../content/resume';
     background: var(--surface);
     font-size: 0.925rem;
     font-weight: 500;
-  }
-
-  .edu ul {
-    margin-top: 0.75rem;
-  }
-
-  .edu li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding-block: 1rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .edu li:first-child {
-    border-top: 1px solid var(--line);
-  }
-
-  .school {
-    font-family: var(--font-serif);
-    font-size: 1.15rem;
-    font-weight: 500;
-  }
-
-  .detail {
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-
-  .year {
-    color: var(--muted);
-  }
-
-  @media (min-width: 60rem) {
-    .wrap {
-      grid-template-columns: 1.1fr 1fr;
-    }
   }
 </style>
