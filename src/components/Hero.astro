@@ -1,5 +1,5 @@
 ---
-import { person, resumeSummary } from '../content/resume';
+import { person } from '../content/resume';
 import Icon from './Icon.astro';
 ---
 
@@ -7,8 +7,6 @@ import Icon from './Icon.astro';
   <div class="container">
     <p class="eyebrow mono">{person.title}</p>
     <h1 id="hero-title">{person.name}</h1>
-    <p class="meta">{person.location} · {person.relocation}</p>
-    <p class="lead">{resumeSummary}</p>
 
     <ul class="cta" aria-label="Contact and links">
       <li>
@@ -48,20 +46,6 @@ import Icon from './Icon.astro';
     font-weight: 450;
     line-height: 0.95;
     letter-spacing: -0.035em;
-  }
-
-  .meta {
-    margin-top: 1.25rem;
-    color: var(--muted);
-    font-size: 1rem;
-  }
-
-  .lead {
-    max-width: 44ch;
-    margin-top: clamp(1.5rem, 3vw, 2.25rem);
-    font-size: clamp(1.2rem, 2.1vw, 1.5rem);
-    line-height: 1.5;
-    letter-spacing: -0.01em;
   }
 
   .cta {
