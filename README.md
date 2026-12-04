@@ -34,7 +34,7 @@ npm run preview   # production build served by the real Worker (wrangler dev) on
 | Path | What it is |
 | --- | --- |
 | `src/content/resume.ts` | All copy and resume data |
-| `src/components/` | Page sections (Hero, WorkGrid, Experience, …) |
+| `src/components/` | Page sections (Header, Hero, Experience, Education) |
 | `src/pages/index.astro` | Home page |
 | `src/pages/resume.astro` | Printable resume; printed to `public/daren-larson-resume.pdf` |
 | `src/pages/render/` | Share image and icon sources, used by `npm run assets` and left out of the build |
