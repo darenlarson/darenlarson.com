@@ -17,12 +17,7 @@ import Icon from './Icon.astro';
 
     <ul class="cta" aria-label="Contact and links">
       <li>
-        <a class="btn btn--primary" href={`mailto:${person.email}`}>
-          <Icon name="mail" /> Email me
-        </a>
-      </li>
-      <li>
-        <a class="btn" href={person.linkedin} rel="me noopener" target="_blank">
+        <a class="btn btn--primary" href={person.linkedin} rel="me noopener" target="_blank">
           <Icon name="linkedin" /> LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
         </a>
       </li>

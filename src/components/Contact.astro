@@ -8,18 +8,14 @@ import Icon from './Icon.astro';
     <p class="mono kicker"><span aria-hidden="true">03</span> Contact</p>
     <h2 id="contact-title">Let's talk.</h2>
     <p class="text">
-      Based in Chicago and open to relocation. The fastest way to reach me is email.
+      Based in Chicago and open to relocation. The best way to reach me is a message on LinkedIn.
     </p>
-    <a class="email" href={`mailto:${person.email}`}>
-      {person.email}
+    <a class="primary" href={person.linkedin} rel="me noopener" target="_blank">
+      Message me on LinkedIn
       <Icon name="arrow" />
+      <span class="visually-hidden"> (opens in a new tab)</span>
     </a>
     <ul class="links" role="list">
-      <li>
-        <a href={person.linkedin} rel="me noopener" target="_blank">
-          <Icon name="linkedin" /> LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      </li>
       <li>
         <a href={person.github} rel="me noopener" target="_blank">
           <Icon name="github" /> GitHub<span class="visually-hidden"> (opens in a new tab)</span>
@@ -64,7 +60,7 @@ import Icon from './Icon.astro';
     font-size: clamp(1.0625rem, 1.6vw, 1.2rem);
   }
 
-  .email {
+  .primary {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -79,14 +75,14 @@ import Icon from './Icon.astro';
     overflow-wrap: anywhere;
   }
 
-  .email :global(svg) {
+  .primary :global(svg) {
     width: 0.75em;
     height: 0.75em;
     color: var(--accent);
     transition: transform 0.25s ease;
   }
 
-  .email:hover :global(svg) {
+  .primary:hover :global(svg) {
     transform: translateX(4px);
   }
 

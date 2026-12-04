@@ -27,7 +27,6 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
       <p class="contact">
         <span>{person.location}</span>
         <span>{person.relocation}</span>
-        <a href={`mailto:${person.email}`}>{person.email}</a>
         <a href={person.url}>{host(person.url)}</a>
         <a href={person.linkedin}>{host(person.linkedin)}</a>
         <a href={person.github}>{host(person.github)}</a>

@@ -11,7 +11,6 @@ export const person = {
   title: 'Senior Software Engineer · Technical Lead',
   location: 'Chicago, IL',
   relocation: 'Open to relocation',
-  email: 'hello@darenlarson.com',
   url: 'https://darenlarson.com',
   linkedin: 'https://www.linkedin.com/in/darenlarson',
   github: 'https://github.com/darenlarson',

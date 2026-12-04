@@ -35,7 +35,6 @@ const schema = {
   name: person.name,
   url: person.url,
   jobTitle: 'Senior Software Engineer, Technical Lead',
-  email: `mailto:${person.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Chicago', addressRegion: 'IL', addressCountry: 'US' },
   sameAs: [person.linkedin, person.github],
   alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
