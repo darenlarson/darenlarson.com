@@ -11,21 +11,18 @@ import { experience } from '../content/resume';
         </p>
         <div class="detail">
           <h3>{job.company}</h3>
-          {job.groups.map((g) => (
-            <div class="group" data-reveal>
-              <ol class="roles" role="list" aria-label={`Roles at ${job.company}`}>
-                {g.roles.map((r) => (
-                  <li>
-                    <span class="role">{r.title}</span>
-                    <span class="role-dates mono">
-                      {r.start} – {r.end}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              {g.scope && <p class="scope">{g.scope}</p>}
-            </div>
-          ))}
+          <ol class="roles" role="list" aria-label={`Roles at ${job.company}`}>
+            {job.groups
+              .flatMap((g) => g.roles)
+              .map((r) => (
+                <li>
+                  <span class="role">{r.title}</span>
+                  <span class="role-dates mono">
+                    {r.start} – {r.end}
+                  </span>
+                </li>
+              ))}
+          </ol>
         </div>
       </li>
     ))
@@ -54,12 +51,8 @@ import { experience } from '../content/resume';
     font-size: clamp(1.5rem, 2.6vw, 1.875rem);
   }
 
-  .group {
+  .roles {
     margin-top: 1.25rem;
-  }
-
-  .group + .group {
-    margin-top: 1.75rem;
   }
 
   .roles {
@@ -112,13 +105,6 @@ import { experience } from '../content/resume';
     color: var(--muted);
     font-size: 0.75rem;
     padding-top: 0.2rem;
-  }
-
-  .scope {
-    max-width: 68ch;
-    margin-top: 1rem;
-    font-style: italic;
-    color: var(--text);
   }
 
   @media (min-width: 44rem) {
