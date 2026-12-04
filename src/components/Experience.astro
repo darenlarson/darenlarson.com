@@ -24,11 +24,6 @@ import { experience } from '../content/resume';
                 ))}
               </ol>
               {g.scope && <p class="scope">{g.scope}</p>}
-              <ul class="bullets" role="list">
-                {g.bullets.map((b) => (
-                  <li>{b}</li>
-                ))}
-              </ul>
             </div>
           ))}
         </div>
@@ -64,9 +59,7 @@ import { experience } from '../content/resume';
   }
 
   .group + .group {
-    margin-top: 2.25rem;
-    padding-top: 2rem;
-    border-top: 1px dashed var(--line);
+    margin-top: 1.75rem;
   }
 
   .roles {
@@ -126,31 +119,6 @@ import { experience } from '../content/resume';
     margin-top: 1rem;
     font-style: italic;
     color: var(--text);
-  }
-
-  .bullets {
-    display: grid;
-    gap: 0.75rem;
-    max-width: 72ch;
-    margin-top: 1rem;
-    color: var(--muted);
-    font-size: 1rem;
-  }
-
-  .bullets li {
-    position: relative;
-    padding-left: 1.25rem;
-  }
-
-  .bullets li::before {
-    content: '';
-    position: absolute;
-    left: 0.15rem;
-    top: 0.68em;
-    width: 0.35rem;
-    height: 0.35rem;
-    border-radius: 50%;
-    background: var(--accent);
   }
 
   @media (min-width: 44rem) {
