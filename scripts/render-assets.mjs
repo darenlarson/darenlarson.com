@@ -90,6 +90,13 @@ try {
   chrome([`--print-to-pdf=${OUT}daren-larson-resume.pdf`, '--no-pdf-header-footer', `${BASE}/resume`]);
   console.log('✓ daren-larson-resume.pdf');
 } finally {
-  server?.kill();
+  if (server) {
+    server.kill();
+    // Without a terminal, Astro 7 runs `astro dev` as a detached background
+    // server, which kill() doesn't reach. Stop it the way Astro expects.
+    try {
+      execFileSync(ASTRO, ['dev', 'stop'], { stdio: 'ignore' });
+    } catch {}
+  }
   rmSync(profile, { recursive: true, force: true });
 }

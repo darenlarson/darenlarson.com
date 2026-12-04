@@ -3,6 +3,15 @@
  * Printable resume. scripts/render-assets.mjs prints this page to
  * public/daren-larson-resume.pdf. No phone number, by design.
  */
+// Static (non-variable) fonts for the resume sheet: Chrome embeds variable
+// fonts in PDFs as Type 3 fonts, whose text applicant tracking systems and
+// copy-paste read back broken ("wi t h"). Static fonts embed as TrueType.
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/400-italic.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/fraunces/500.css';
+import '@fontsource/fraunces/600.css';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { education, experience, person, resumeSkills, resumeSummary } from '../content/resume';
@@ -102,10 +111,16 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
 <style>
   .toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem 1rem;
     padding-block: 1.25rem;
+  }
+
+  .back,
+  .toolbar .btn {
+    white-space: nowrap;
   }
 
   .back {
@@ -119,6 +134,9 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
   }
 
   .sheet {
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-family: var(--font-sans);
     width: min(100% - 2 * var(--gutter), 8.5in);
     margin: 0 auto 3rem;
     padding: clamp(1.25rem, 5vw, 0.55in) clamp(1.25rem, 5vw, 0.65in);
@@ -176,6 +194,17 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
       display: inline-flex;
       align-items: center;
       min-height: 24px;
+    }
+  }
+
+  /* On phones the contact items wrap; stack them instead of starting lines with a dot. */
+  @media screen and (max-width: 480px) {
+    .contact {
+      flex-direction: column;
+    }
+
+    .contact > * + *::before {
+      content: none;
     }
   }
 
