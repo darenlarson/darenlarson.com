@@ -1,5 +1,5 @@
 ---
-import { person, resumeSummary, site } from '../content/resume';
+import { person, resumeSummary } from '../content/resume';
 import Icon from './Icon.astro';
 ---
 
@@ -9,11 +9,6 @@ import Icon from './Icon.astro';
     <h1 id="hero-title">{person.name}</h1>
     <p class="meta">{person.location} · {person.relocation}</p>
     <p class="lead">{resumeSummary}</p>
-
-    <p class="status">
-      <span class="dot" aria-hidden="true"></span>
-      <span>{site.availability}</span>
-    </p>
 
     <ul class="cta" aria-label="Contact and links">
       <li>
@@ -67,45 +62,6 @@ import Icon from './Icon.astro';
     font-size: clamp(1.2rem, 2.1vw, 1.5rem);
     line-height: 1.5;
     letter-spacing: -0.01em;
-  }
-
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-top: 2rem;
-    padding: 0.45rem 0.9rem 0.45rem 0.75rem;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    font-size: 0.9rem;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
-  .dot {
-    position: relative;
-    flex: none;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
-  @keyframes ping {
-    75%,
-    100% {
-      transform: scale(2.6);
-      opacity: 0;
-    }
   }
 
   .cta {

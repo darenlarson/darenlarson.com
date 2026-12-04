@@ -21,7 +21,6 @@ export const site = {
   title: 'Daren Larson — Senior Software Engineer & Technical Lead',
   description:
     'Technical lead with nearly 7 years at HubSpot. Led teams of 3–5 engineers building the systems, components, content management and analytics that powered the product-led growth (PLG) strategy. Based in Chicago.',
-  availability: 'Open to Senior, Staff and Tech Lead roles · Chicago or relocation',
   repo: 'https://github.com/darenlarson/darenlarson.com',
 } as const;
 
