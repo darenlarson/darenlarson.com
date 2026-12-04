@@ -19,7 +19,7 @@ npm run assets   # only if the resume, name or title changed: re-renders the PDF
 npm run deploy   # build + deploy to Cloudflare
 ```
 
-Once the GitHub repo is connected to Cloudflare, pushing to `main` deploys automatically.
+Pushing to `main` deploys automatically: Cloudflare Workers Builds runs `npm run build`, then `npx wrangler deploy`. `npm run deploy` still works for a manual deploy.
 
 ## Run it locally
 
